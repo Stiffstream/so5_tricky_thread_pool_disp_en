@@ -1,7 +1,7 @@
-#include <common/args.hpp>
-#include <common/args_parser.hpp>
+#include "../common/args.hpp"
+#include "../common/args_parser.hpp"
 
-#include <common/a_device_manager.hpp>
+#include "../common/a_device_manager.hpp"
 
 void run_example(const args_t & args ) {
    print_args(args);

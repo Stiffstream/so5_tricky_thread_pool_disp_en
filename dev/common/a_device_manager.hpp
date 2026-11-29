@@ -1,7 +1,7 @@
 #pragma once
 
-#include <common/args.hpp>
-#include <common/a_dashboard.hpp>
+#include "args.hpp"
+#include "a_dashboard.hpp"
 
 #include <random>
 

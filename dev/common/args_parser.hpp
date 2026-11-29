@@ -1,8 +1,8 @@
 #pragma once
 
-#include <common/args.hpp>
+#include "args.hpp"
 
-#include <clara/clara.hpp>
+#include <lyra/lyra.hpp>
 
 #include <fmt/format.h>
 
@@ -26,45 +26,43 @@ parse_args(int argc, char ** argv) {
    bool help_requested = false;
 
    // Prepare the command-line parser.
-   using namespace clara;
-
-   auto cli = Opt(device_count, "device_count")["-d"]["--device-count"]
+   auto cli = lyra::opt(device_count, "device_count")["-d"]["--device-count"]
             ("count of devices, default: " + std::to_string(device_count))
-      | Opt(thread_pool_size, "pool_size")["-t"]["--thread-pool"]
+      | lyra::opt(thread_pool_size, "pool_size")["-t"]["--thread-pool"]
             (fmt::format("count of threads in poll, default: {}",
                thread_pool_size))
-      | Opt(io_ops_before_reinit, "ops_count")
+      | lyra::opt(io_ops_before_reinit, "ops_count")
             ["-I"]["--io-ops-before-reinit"]
             (fmt::format("max IO operations before device reinit, default: {}",
                io_ops_before_reinit))
-      | Opt(reinits_before_recreate, "reinits_count")
+      | lyra::opt(reinits_before_recreate, "reinits_count")
             ["-R"]["--reinits-before-recreate"]
             (fmt::format("max reinit operations before recreation of device, default: {}",
                reinits_before_recreate))
-      | Opt(io_ops_period_left, "ms")
+      | lyra::opt(io_ops_period_left, "ms")
             ["-m"]["--io-ops-time-min"]
             (fmt::format("minimal IO operation time (milliseconds), default: {}",
                io_ops_period_left))
-      | Opt(io_ops_period_right, "ms")
+      | lyra::opt(io_ops_period_right, "ms")
             ["-M"]["--io-ops-time-max"]
             (fmt::format("maximum IO operation time (milliseconds), default: {} ",
                io_ops_period_right))
-      | Opt(device_init_time, "ms")
+      | lyra::opt(device_init_time, "ms")
             ["-i"]["--init-time"]
             (fmt::format("device init time (milliseconds), default: {}",
                device_init_time))
-      | Opt(io_op_time, "ms")
+      | lyra::opt(io_op_time, "ms")
             ["-o"]["--io-op-time"]
             (fmt::format("device IO-operation time (milliseconds), default: {}",
                io_op_time))
-      | Help(help_requested);
+      | lyra::help(help_requested);
 
    // Perform the parsing...
-   auto parse_result = cli.parse(Args(argc, argv));
+   auto parse_result = cli.parse(lyra::args(argc, argv));
    // ...and throw an exception in the case of error.
    if(!parse_result)
       throw std::runtime_error("Invalid command line: "
-            + parse_result.errorMessage());
+            + parse_result.message());
 
    if(help_requested) {
       std::cout << cli << std::endl;
